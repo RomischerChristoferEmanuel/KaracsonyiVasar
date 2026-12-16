@@ -20,3 +20,19 @@ Arus leg = adatok.MaxBy(x => x.FizetendoOsszeg());
 Console.WriteLine($"Legtöbbet fizető stand: {leg.StandNev} ({leg.FizetendoOsszeg()} Ft)");
 int szamol = adatok.Count(x => x.Diszkivilagitas == true);
 Console.WriteLine($"Díszkivilágítást kérő árusok száma: {szamol} db");
+Console.WriteLine("\nGASZTRO kategóriájú árusok:");
+var gasz = adatok.Where(x => x.Kategoria == "GASZTRO");
+foreach(Arus akt in gasz)
+{
+    Console.WriteLine($"{akt.StandNev} ({akt.BereltNapok})");
+}
+Console.WriteLine("\nEldöntés:");
+Console.WriteLine($"Volt 750 000 Ft feletti bérleti díj: {(adatok.Sum(x=>x.FizetendoOsszeg())>75000 ? "Igen" : "Nem") }");
+int c = 1;
+var top = adatok.OrderByDescending(x => x.BereltNapok).Take(3);
+Console.WriteLine("\nTop 3 leghosszabb ideig bérlő stand:");
+foreach(Arus akt in top)
+{
+    Console.WriteLine($"{c}. {akt.StandNev} - {akt.BereltNapok} nap");
+    c++;
+}
